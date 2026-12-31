@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BabouSMP - We are building this website</title>
+<meta name="description" content="We are building this website! Come back later, or subscribe with your Discord to get notified when it's done.">
+<meta name="theme-color" content="#0E1014">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BabouSMP">
+<meta property="og:title" content="We are building this website!">
+<meta property="og:description" content="Come back later, or subscribe with your Discord to get notified when it's done.">
+<meta property="og:url" content="https://babousmp.net/">
+<meta property="og:image" content="https://babousmp.net/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://babousmp.net/">
+<style>
+:root {
+  --ink: #0E1014;
+  --raised: #171A1D;
+  --white: #F0F3EC;
+  --grey: #A3AB9F;
+  --lime: #8FA827;
+  --lime-light: #A9C43A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: var(--white);
+  font: 400 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' fill='none' stroke='%23171b1b' stroke-width='2'%3E%3Cpath d='M28 0v16L0 32.3v32.4L28 81v16M28 16l28 16.3v32.4L28 81'/%3E%3C/svg%3E");
+  border-bottom: 6px solid var(--lime);
+}
+header, main, footer { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+header { display: flex; align-items: center; gap: .75rem; padding-block: 1.25rem; font: 900 1.25rem/1 "Arial Black", "Segoe UI Black", system-ui, sans-serif; }
+header img { width: 48px; height: 48px; image-rendering: pixelated; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: 1.5rem 2.5rem; }
+h1 { font: 900 clamp(2.25rem, 4.4vw, 3.75rem)/1.06 "Arial Black", "Segoe UI Black", system-ui, sans-serif; text-wrap: balance; }
+.lead { margin-top: 1.25rem; max-width: 34ch; font-size: 1.25rem; line-height: 1.5; color: var(--white); }
+.button {
+  display: inline-flex; align-items: center; gap: .75rem;
+  margin-top: 2rem; padding: 1rem 1.5rem;
+  background: var(--lime); color: var(--ink);
+  font-size: 1.125rem; font-weight: 700; line-height: 1.2; text-decoration: none;
+  box-shadow: inset 0 -5px 0 rgba(14, 16, 20, .28);
+}
+.button svg { width: 1.6rem; height: 1.6rem; flex: none; }
+.button:hover { background: var(--lime-light); }
+.button:active { box-shadow: none; }
+a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.how { margin-top: 1.25rem; max-width: 44ch; color: var(--grey); }
+.how b { color: var(--white); font-weight: 600; }
+#scene { display: grid; place-items: center; min-height: 20rem; height: min(calc(100vh - 14.5rem), 45rem); }
+canvas { image-rendering: pixelated; }
+footer { padding-block: 1.25rem; color: var(--grey); font-size: 1rem; }
+footer a { color: var(--white); text-underline-offset: .2em; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
+footer a:hover { color: var(--lime-light); }
+@media (max-width: 52rem) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 0 2rem; }
+  #scene { order: -1; min-height: 0; height: 18rem; }
+  .lead { font-size: 1.125rem; }
+  .button { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<header><img src="data:image/png;base64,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" alt="" width="48" height="48">BabouSMP</header>
+<main>
+  <div>
+    <h1>We are building this website!</h1>
+    <p class="lead">Come back later, or subscribe with your Discord to get notified when it's done.</p>
+    <a class="button" href="https://discord.gg/ypGgfzF6Rx">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.2a18.3 18.3 0 0 0-5.5 0l-.6-1.2a19.7 19.7 0 0 0-5 1.5C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-1.9-.9l.4-.3a14.2 14.2 0 0 0 12.2 0l.4.3a12.300 12.300 0 0 1-1.900.900l1.300 2a19.800 19.800 0 0 0 6-3c.5-5.200-.8-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></svg>
+      Subscribe with Discord
+    </a>
+    <p class="how">Join our Discord server and pick <b>Announcements</b> in the welcome questions. You will get a ping when the website opens.</p>
+  </div>
+  <div id="scene"><canvas role="img" aria-label="Grass, wood and leaf blocks dropping into place to build a small house. The roof is not finished."></canvas></div>
+</main>
+<footer>The Minecraft server is still in development and whitelisted. <a href="https://docs.google.com/forms/d/e/1FAIpQLSc33uYL-NZxuyN5_iZAKao5ZbsmVF_I9EDA-cwiCQKcdb3Olw/viewform">Apply to be a tester</a></footer>
+<script>
+(() => {
+  const HALF = 12, SLOPE = 6, SIDE = 13, WIDTH = 216, HEIGHT = 240, ORIGIN_X = 108, ORIGIN_Y = 104;
+  const canvas = document.querySelector("canvas");
+  const scene = document.getElementById("scene");
+  const paint = canvas.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const noise = (a, b, c) => {
+    const n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+  const pick = (list, value) => list[Math.min(list.length - 1, Math.floor(value * list.length))];
+  const GRASS_TOP = ["#6E962D", "#7CA534", "#88B23C", "#749D30"];
+  const DIRT = [["#6B4423", "#7A4F2A", "#633D1E", "#855A33"], ["#4D2F16", "#583719", "#452912", "#5F3D1F"]];
+  const GRASS_SIDE = [["#4B8223", "#558E28", "#437620"], ["#37641A", "#3E6E1D", "#305816"]];
+  const PLANK = [["#A07B45", "#AB854D", "#97723F"], ["#7C5E33", "#856638", "#73562E"]];
+  const LOG = [["#5B4426", "#4C381E", "#66502F"], ["#433219", "#382913", "#4D3A20"]];
+  const LEAF = [["#4E7F2A", "#5B9031", "#42701F"], ["#3B6420", "#335819", "#447126"]];
+  const STONE = [["#7E837E", "#8B908B", "#737873"], ["#5C605C", "#656A65", "#535753"]];
+  const ROOF = [["#8FA827", "#9AB42D", "#849B22"], ["#667A18", "#6F851C", "#5D7015"]];
+  const TEXTURE = {
+    grass: (f, u, v, n) => f === 2 ? pick(GRASS_TOP, n) : v < 3 + noise(u, f, 9) * 3 ? pick(GRASS_SIDE[f], n) : pick(DIRT[f], n),
+    dirt: (f, u, v, n) => pick(DIRT[f === 2 ? 0 : f], n),
+    stone: (f, u, v, n) => f === 2 ? pick(["#989D98", "#A4A9A4", "#8E938E"], n) : pick(STONE[f], n),
+    log: (f, u, v, n) => f === 2 ? pick(["#A98A55", "#B69660", "#9C7E4B"], n) : pick(LOG[f], noise(u, f, 3)),
+    plank: (f, u, v, n) => f === 2 ? pick(["#B9935A", "#C49D62"], n) : v % 4 === 3 ? (f ? "#604623" : "#80612F") : pick(PLANK[f], n),
+    glass: (f, u, v, n) => f === 2 ? "#B9935A" : u < 2 || u > 9 || v < 2 || v > 10 ? pick(PLANK[f], n) : (u + v) % 9 < 2 ? "#F6E7A6" : (f ? "#D8B95A" : "#EBCB69"),
+    door: (f, u, v, n) => f === 2 ? "#B9935A" : u < 2 || u > 9 ? pick(PLANK[f], n) : (f ? "#33230F" : "#432F17"),
+    leaf: (f, u, v, n) => f === 2 ? pick(["#6AA338", "#5F9632", "#76B041"], n) : pick(LEAF[f], n),
+    roof: (f, u, v, n) => f === 2 ? pick(["#A9C43A", "#B3CE44", "#9FBA33"], n) : v % 4 === 3 ? (f ? "#4F600F" : "#728619") : pick(ROOF[f], n)
+  };
+  const face = (px, py) => {
+    const edge = SLOPE - Math.abs(px + .5 - HALF) / 2;
+    if (Math.abs(py + .5 - SLOPE) <= edge) return 2;
+    const under = py - Math.round(SLOPE + edge - .5);
+    return py > SLOPE && under >= 0 && under < SIDE ? (px < HALF ? 0 : 1) : -1;
+  };
+  const sprites = {};
+  for (const [name, color] of Object.entries(TEXTURE)) {
+    const sprite = sprites[name] = document.createElement("canvas");
+    sprite.width = HALF * 2;
+    sprite.height = SLOPE * 2 + SIDE;
+    const pen = sprite.getContext("2d");
+    for (let py = 0; py < sprite.height; py++) for (let px = 0; px < sprite.width; px++) {
+      const f = face(px, py);
+      if (f < 0) continue;
+      const edge = SLOPE - Math.abs(px + .5 - HALF) / 2;
+      const v = f === 2 ? py : py - Math.round(SLOPE + edge - .5);
+      const u = f === 1 ? px - HALF : px;
+      const n = noise(f === 2 ? px >> 1 : u >> 1, f === 2 ? py : v >> 1, f + name.length);
+      pen.fillStyle = color(f, u, v, n);
+      pen.fillRect(px, py, 1, 1);
+    }
+  }
+
+  const blocks = [];
+  const add = (type, x, y, z, ghost) => blocks.push({ type, x, y, z, ghost: !!ghost });
+  for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) {
+    const corner = Math.min(x, 8 - x) + Math.min(y, 8 - y);
+    if (corner > 1 && noise(x, y, 5) > .25 || corner > 3) add("dirt", x, y, -1);
+    if (corner > 0) add(x === 3 && y > 6 ? "stone" : "grass", x, y, 0);
+  }
+  for (let z = 1; z < 4; z++) for (let x = 1; x < 6; x++) for (let y = 2; y < 7; y++) {
+    if (x > 1 && x < 5 && y > 2 && y < 6) continue;
+    const corner = (x === 1 || x === 5) && (y === 2 || y === 6);
+    const door = x === 3 && y === 6 && z < 3;
+    const glass = z === 2 && (y === 6 && (x === 2 || x === 4) || x === 5 && y === 4);
+    add(corner ? "log" : door ? "door" : glass ? "glass" : "plank", x, y, z);
+  }
+  for (let x = 0; x < 7; x++) {
+    add("roof", x, 2, 4);
+    add("roof", x, 6, 4);
+    add("roof", x, 3, 5);
+    add("roof", x, 5, 5, x > 3);
+    add("roof", x, 4, 6, x > 1);
+  }
+  for (const x of [1, 5]) for (const y of [3, 4, 5]) add("plank", x, y, 4);
+  add("plank", 1, 4, 5);
+  add("plank", 5, 4, 5);
+  for (let z = 1; z < 4; z++) add("log", 7, 1, z);
+  for (let x = 6; x < 9; x++) for (let y = 0; y < 3; y++) {
+    add("leaf", x, y, 4);
+    if ((x === 7 || y === 1) && noise(x, y, 2) > .1) add("leaf", x, y, 5);
+  }
+  add("leaf", 7, 1, 6);
+
+  let clock = 250;
+  [...blocks].sort((a, b) => a.z - b.z || a.x + a.y - b.x - b.y || a.x - b.x).forEach(block => {
+    block.start = clock;
+    if (!block.ghost) clock += block.z < 1 ? 9 : 38;
+  });
+  const finished = clock + 420;
+  blocks.sort((a, b) => a.x + a.y + a.z - b.x - b.y - b.z || a.z - b.z);
+  const next = blocks.find(block => block.ghost && block.y === 5 && block.x === 4);
+  const place = block => [ORIGIN_X + (block.x - block.y) * HALF - HALF, ORIGIN_Y + (block.x + block.y) * SLOPE - block.z * SIDE];
+
+  const outline = block => {
+    const [x, y] = place(block);
+    paint.strokeStyle = "rgba(190, 216, 84, .9)";
+    paint.lineWidth = 1;
+    paint.setLineDash([2, 2]);
+    paint.beginPath();
+    paint.moveTo(x + HALF, y + .5);
+    paint.lineTo(x + HALF * 2 - .5, y + SLOPE);
+    paint.lineTo(x + HALF * 2 - .5, y + SLOPE + SIDE);
+    paint.lineTo(x + HALF, y + SLOPE * 2 + SIDE);
+    paint.lineTo(x + .5, y + SLOPE + SIDE);
+    paint.lineTo(x + .5, y + SLOPE);
+    paint.closePath();
+    paint.moveTo(x, y + SLOPE);
+    paint.lineTo(x + HALF, y + SLOPE * 2);
+    paint.lineTo(x + HALF * 2, y + SLOPE);
+    paint.moveTo(x + HALF, y + SLOPE * 2);
+    paint.lineTo(x + HALF, y + SLOPE * 2 + SIDE);
+    paint.stroke();
+    paint.setLineDash([]);
+  };
+
+  const draw = time => {
+    paint.clearRect(0, 0, WIDTH, HEIGHT);
+    for (const block of blocks) {
+      if (block.ghost) {
+        if (time > block.start) outline(block);
+        continue;
+      }
+      const t = Math.min(1, Math.max(0, (time - block.start) / 420));
+      if (!t) continue;
+      const [x, y] = place(block);
+      paint.globalAlpha = Math.min(1, t * 3);
+      paint.drawImage(sprites[block.type], x, Math.round(y - 70 * (1 - t) ** 3));
+      paint.globalAlpha = 1;
+    }
+    if (time > finished) {
+      const [x, y] = place(next);
+      const t = Math.min(1, (time - finished) / 700);
+      paint.globalAlpha = t;
+      paint.drawImage(sprites.roof, x, Math.round(y - 40 - 24 * (1 - t) ** 3 + Math.sin((time - finished) / 900) * 4));
+      paint.globalAlpha = 1;
+    }
+  };
+
+  const fit = () => {
+    const ratio = window.devicePixelRatio || 1;
+    const scale = Math.max(1, Math.floor(Math.min(scene.clientWidth / WIDTH, scene.clientHeight / HEIGHT) * ratio * 2) / 2) / ratio;
+    canvas.style.width = WIDTH * scale + "px";
+    canvas.style.height = HEIGHT * scale + "px";
+  };
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+  fit();
+  addEventListener("resize", fit);
+  if (still) {
+    draw(finished + 700);
+    return;
+  }
+  let first;
+  const frame = now => {
+    first ??= now;
+    draw(now - first);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
