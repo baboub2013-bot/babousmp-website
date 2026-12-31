@@ -364,7 +364,6 @@
     if (still) render(1e7);
     else wake();
     if (!still && (breakable || live)) {
-      if (breakable) canvas.style.cursor = "crosshair";
       canvas.addEventListener("click", smash);
     }
     return { pause, stop() { stopped = true; cancelAnimationFrame(raf); canvas.removeEventListener("click", smash); } };

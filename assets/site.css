@@ -9,9 +9,10 @@
 :root .pat-dots.tone-invert{--pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23e4e7e0' stroke-width='2'%3E%3Cpath d='M11 11h2v2h-2z'/%3E%3C/svg%3E")}
 :root{--radius:0px;--heading:"Arial Black", "Segoe UI Black", system-ui, sans-serif;--weight:900;--wide:74rem}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem;font-size:17px}
+html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M13 4h6v9h9v6h-9v9h-6v-9H4v-6h9z'/%3E%3Cpath fill='%23fff' d='M14 5h4v9h9v4h-9v9h-4v-9H5v-4h9z'/%3E%3C/svg%3E") 16 16,crosshair;scroll-behavior:smooth;scroll-padding-top:5.5rem;font-size:17px}
 body{background:var(--bg);color:var(--text);font:400 1rem/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;overflow-wrap:break-word;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
 body>main{flex:1}
+:where(button,summary,select,label){cursor:pointer}
 a{color:inherit;text-underline-offset:.2em}
 img{max-width:100%;height:auto;display:block;border-radius:var(--radius)}
 button,input,select{font:inherit;color:inherit}
@@ -244,7 +245,7 @@ input[type=search]{width:20rem}
 .shop td button:hover,.calc li button:hover{border-color:var(--text)}
 .pager{display:flex;gap:1rem;align-items:center;margin-top:1rem;color:var(--muted)}
 .pager button{background:none;border:1px solid var(--line);border-radius:var(--radius);padding:.5rem .9rem;cursor:pointer;color:var(--text)}
-.pager button:disabled{opacity:.4;cursor:default}
+.pager button:disabled{opacity:.4;cursor:inherit}
 .calc{background:var(--surface);border-radius:var(--radius);padding:1.3rem;position:sticky;top:6rem}
 .calc p{color:var(--muted);margin-top:.4rem}
 .calc ul{list-style:none;padding:0;margin-top:.6rem}
