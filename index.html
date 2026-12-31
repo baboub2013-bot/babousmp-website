@@ -3,256 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BabouSMP - We are building this website</title>
-<meta name="description" content="We are building this website! Come back later, or subscribe with your Discord to get notified when it's done.">
-<meta name="theme-color" content="#0E1014">
+<title>BabouSMP - Minecraft survival server</title>
+<meta name="description" content="Public survival SMP with PvP, raids, an economy, an auction house and bounties.">
+<meta property="og:title" content="BabouSMP - Minecraft survival server">
+<meta property="og:description" content="Public survival SMP with PvP, raids, an economy, an auction house and bounties.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BabouSMP">
-<meta property="og:title" content="We are building this website!">
-<meta property="og:description" content="Come back later, or subscribe with your Discord to get notified when it's done.">
 <meta property="og:url" content="https://babousmp.net/">
 <meta property="og:image" content="https://babousmp.net/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="icon.png">
 <link rel="canonical" href="https://babousmp.net/">
-<style>
-:root {
-  --ink: #0E1014;
-  --raised: #171A1D;
-  --white: #F0F3EC;
-  --grey: #A3AB9F;
-  --lime: #8FA827;
-  --lime-light: #A9C43A;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; margin: 0; }
-html { background: var(--ink); }
-body {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  color: var(--white);
-  font: 400 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
-  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' fill='none' stroke='%23171b1b' stroke-width='2'%3E%3Cpath d='M28 0v16L0 32.3v32.4L28 81v16M28 16l28 16.3v32.4L28 81'/%3E%3C/svg%3E");
-  border-bottom: 6px solid var(--lime);
-}
-header, main, footer { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
-header { display: flex; align-items: center; gap: .75rem; padding-block: 1.25rem; font: 900 1.25rem/1 "Arial Black", "Segoe UI Black", system-ui, sans-serif; }
-header img { width: 48px; height: 48px; image-rendering: pixelated; }
-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: 1.5rem 2.5rem; }
-h1 { font: 900 clamp(2.25rem, 4.4vw, 3.75rem)/1.06 "Arial Black", "Segoe UI Black", system-ui, sans-serif; text-wrap: balance; }
-.lead { margin-top: 1.25rem; max-width: 34ch; font-size: 1.25rem; line-height: 1.5; color: var(--white); }
-.button {
-  display: inline-flex; align-items: center; gap: .75rem;
-  margin-top: 2rem; padding: 1rem 1.5rem;
-  background: var(--lime); color: var(--ink);
-  font-size: 1.125rem; font-weight: 700; line-height: 1.2; text-decoration: none;
-  box-shadow: inset 0 -5px 0 rgba(14, 16, 20, .28);
-}
-.button svg { width: 1.6rem; height: 1.6rem; flex: none; }
-.button:hover { background: var(--lime-light); }
-.button:active { box-shadow: none; }
-a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
-.how { margin-top: 1.25rem; max-width: 44ch; color: var(--grey); }
-.how b { color: var(--white); font-weight: 600; }
-#scene { display: grid; place-items: center; min-height: 20rem; height: min(calc(100vh - 18rem), 45rem); }
-canvas { image-rendering: pixelated; }
-footer { padding-block: 1.25rem; color: var(--grey); font-size: 1rem; }
-footer a { color: var(--white); text-underline-offset: .2em; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
-footer a:hover { color: var(--lime-light); }
-footer p { margin-top: .25rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .5rem; }
-@media (max-width: 52rem) {
-  main { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 0 2rem; }
-  #scene { order: -1; min-height: 0; height: 18rem; }
-  .lead { font-size: 1.125rem; }
-  .button { width: 100%; justify-content: center; }
-}
-</style>
+<meta name="theme-color" content="#0E1014">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>(d=>{d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("babousmp-still"))d.classList.add("still")}catch{}d.classList.contains("still")||d.classList.add("world");setTimeout(()=>d.classList.contains("ready")||d.classList.remove("js","world"),4000)})(document.documentElement)</script>
 </head>
 <body>
-<header><img src="data:image/png;base64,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" alt="" width="48" height="48">BabouSMP</header>
-<main>
-  <div>
-    <h1>We are building this website!</h1>
-    <p class="lead">Come back later, or subscribe with your Discord to get notified when it's done.</p>
-    <a class="button" href="https://discord.gg/ypGgfzF6Rx">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.2a18.3 18.3 0 0 0-5.5 0l-.6-1.2a19.7 19.7 0 0 0-5 1.5C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-1.9-.9l.4-.3a14.2 14.2 0 0 0 12.2 0l.4.3a12.300 12.300 0 0 1-1.900.900l1.300 2a19.800 19.800 0 0 0 6-3c.5-5.200-.8-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></svg>
-      Subscribe with Discord
-    </a>
-    <p class="how">Join our Discord server and pick <b>Announcements</b> in the welcome questions. You will get a ping when the website opens.</p>
-  </div>
-  <div id="scene"><canvas role="img" aria-label="Grass, wood and leaf blocks dropping into place to build a small house. The roof is not finished."></canvas></div>
+<div class="banner"><div class="wrap"><span>The server is still in development.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSc33uYL-NZxuyN5_iZAKao5ZbsmVF_I9EDA-cwiCQKcdb3Olw/viewform">Become a tester</a></div></div>
+<header class="top sticky"><div class="wrap"><a class="brand" href="index.html"><img src="icon.png" alt="" class="pixel">BabouSMP</a><nav class="links" aria-label="Main"><a href="#features">Features</a><a href="#how-to-join">How to join</a><a href="#faq">FAQ</a><a href="rules.html">Rules</a><a href="prices.html">Prices</a><a href="events.html">Events</a><a href="wiki.html">Wiki</a><a href="team.html">Team</a></nav><button type="button" class="tool" data-find aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button><a class="button small" href="https://discord.gg/ypGgfzF6Rx">Discord</a><details class="menu"><summary>Menu</summary><div><a href="#features">Features</a><a href="#how-to-join">How to join</a><a href="#faq">FAQ</a><a href="rules.html">Rules</a><a href="prices.html">Prices</a><a href="events.html">Events</a><a href="wiki.html">Wiki</a><a href="team.html">Team</a><a href="https://discord.gg/ypGgfzF6Rx">Discord</a></div></details></div><i class="xp" aria-hidden="true"></i></header>
+<main data-world="over">
+<section id="b7qx7cy9" class="block t-hero pat-dots l-right"><div class="wrap"><div class="hero-text"><h1>Survive, trade and raid</h1><div class="rich lead"><p>BabouSMP is a public Minecraft survival server with a real player economy, bounties and bases worth stealing from.</p></div><div class="actions"><a class="button" href="https://discord.gg/ypGgfzF6Rx">Join the Discord</a><button type="button" class="button second" data-copy="play.babousmp.net">Copy the server address</button></div></div><div class="art"><div class="scene hero-scene"><canvas data-scene="11.0;grass:042052062122132142152162172182a32a42a52a62a722122222322422522622722822923123a23223323423523623723823924024124224324424524624725025125a25225325425525625725825926026126a26226326426526626726826927127a2722732742752762772782792812822832842852862872882892912922932942952962972982;roof:125136147158167176185225236247258267276285325336347358367376385425436447458467476485525536547558567576585625636647658667676685725736747758767776785847858867876885;dirt:141161221231241251260261271281321330331340341350351360361371381411421430431440441450451460461470471480481511521530531540541550551560561570571580581611621630631640641650651660661670671681711721730731740741750751760761770771781831841850851861871881931951;leaf:a15a25a26a35a36815825826835836915916926927935936;log:233234235273274275733734735773774775923924925;plank:243244245246253254255256257263264265266333334335373375433434435475533534535573574575633634635673675743744745746753755756757763764765766;chest:293;glass:374674754;path:4a2482492;door:473474;pumpkin:973" data-motion="live" data-animal="auto" data-breakable role="img" aria-label="Blocks scene"></canvas></div></div></div></section>
+<section id="features" class="block t-features" data-anim="blocks"><div class="wrap"><h2>What you can do</h2><div class="grid grid" data-cols="3"><div class="card"><svg class="mark i-tnt" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14161A" d="M6 0h2v1h-2zM5 1h1v1h-1zM7 1h1v1h-1zM0 2h12v1h-12zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h12v1h-12z"/><path fill="#E08A2B" d="M6 1h1v1h-1z"/><path fill="#D8443A" d="M1 3h1v1h-1zM3 3h2v1h-2zM6 3h2v1h-2zM9 3h2v1h-2zM1 4h1v1h-1zM3 4h2v1h-2zM6 4h2v1h-2zM9 4h2v1h-2zM1 8h1v1h-1zM3 8h2v1h-2zM6 8h2v1h-2zM9 8h2v1h-2zM1 9h1v1h-1zM3 9h2v1h-2zM6 9h2v1h-2zM9 9h2v1h-2zM1 10h1v1h-1zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#8E2A2A" d="M2 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM8 4h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1z"/><path fill="#F4F6F0" d="M1 5h10v1h-10zM1 6h1v1h-1zM5 6h1v1h-1zM9 6h2v1h-2zM1 7h10v1h-10z"/><path fill="#4A5250" d="M2 6h3v1h-3zM6 6h3v1h-3z"/></svg><div><h3>Raid bases</h3><div class="rich"><p>Raiding, griefing and stealing from other bases is allowed. Hide yours well.</p></div></div></div><div class="card"><svg class="mark i-coin" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14161A" d="M3 0h6v1h-6zM2 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM5 4h2v1h-2zM11 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM5 6h2v1h-2zM11 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM5 8h2v1h-2zM11 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h1v1h-1zM9 10h1v1h-1zM3 11h6v1h-6z"/><path fill="#F2C53D" d="M3 1h6v1h-6zM2 2h1v1h-1zM8 2h2v1h-2zM1 3h1v1h-1zM3 3h6v1h-6zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM7 4h2v1h-2zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h4v1h-4zM10 5h1v1h-1zM1 6h1v1h-1zM3 6h2v1h-2zM7 6h2v1h-2zM10 6h1v1h-1zM1 7h1v1h-1zM3 7h4v1h-4zM8 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM3 8h2v1h-2zM7 8h2v1h-2zM10 8h1v1h-1zM2 9h7v1h-7z"/><path fill="#FFE9A8" d="M3 2h5v1h-5zM2 3h1v1h-1zM2 4h1v1h-1zM2 5h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1z"/><path fill="#E08A2B" d="M9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM9 9h1v1h-1zM3 10h6v1h-6z"/></svg><div><h3>Get rich</h3><div class="rich"><p>Sell what you farm with /shop and /sell, or set your own prices in the auction house with /ah.</p></div></div></div><div class="card"><svg class="mark i-chest" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14161A" d="M1 1h10v1h-10zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h5v1h-5zM7 5h5v1h-5zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM1 11h10v1h-10z"/><path fill="#C79A5B" d="M1 2h10v1h-10zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM1 6h4v1h-4zM7 6h4v1h-4zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM1 10h10v1h-10z"/><path fill="#7A5230" d="M2 3h8v1h-8zM2 4h8v1h-8zM2 7h3v1h-3zM7 7h3v1h-3zM2 8h8v1h-8zM2 9h8v1h-8z"/><path fill="#B9C2C0" d="M5 5h2v1h-2zM5 6h2v1h-2zM6 7h1v1h-1z"/></svg><div><h3>Place orders</h3><div class="rich"><p>Ask for the items you need with /orders and let other players bring them to you.</p></div></div></div><div class="card"><svg class="mark i-target" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14161A" d="M3 0h6v1h-6zM2 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h1v1h-1zM9 10h1v1h-1zM3 11h6v1h-6z"/><path fill="#D8443A" d="M3 1h6v1h-6zM2 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM3 3h6v1h-6zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h2v1h-2zM8 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h2v1h-2zM8 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM3 8h6v1h-6zM10 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM3 10h6v1h-6z"/><path fill="#F4F6F0" d="M3 2h6v1h-6zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h1v1h-1zM4 4h4v1h-4zM9 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM4 7h4v1h-4zM9 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM3 9h6v1h-6z"/></svg><div><h3>Hunt players</h3><div class="rich"><p>Put a price on someone&#39;s head with /bounty, or collect the reward yourself.</p></div></div></div><div class="card"><svg class="mark i-trophy" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14161A" d="M2 0h8v1h-8zM0 1h3v1h-3zM9 1h3v1h-3zM0 2h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM1 4h2v1h-2zM9 4h2v1h-2zM2 5h1v1h-1zM9 5h1v1h-1zM3 6h1v1h-1zM8 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM2 10h1v1h-1zM9 10h1v1h-1zM2 11h8v1h-8z"/><path fill="#F2C53D" d="M3 1h1v1h-1zM5 1h4v1h-4zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h4v1h-4zM10 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h3v1h-3zM10 3h1v1h-1zM3 4h1v1h-1zM5 4h3v1h-3zM3 5h1v1h-1zM5 5h3v1h-3zM4 6h3v1h-3zM5 7h1v1h-1zM5 8h1v1h-1zM4 9h3v1h-3z"/><path fill="#FFE9A8" d="M4 1h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1z"/><path fill="#E08A2B" d="M8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM7 9h1v1h-1zM3 10h6v1h-6z"/></svg><div><h3>Join events</h3><div class="rich"><p>Last Man Standing, Sumo, TNT Tag, Spleef, Parkour and more. Type /event to join.</p></div></div></div><div class="card"><svg class="mark i-skull" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#14161A" d="M2 0h8v1h-8zM1 1h1v1h-1zM10 1h1v1h-1zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM7 4h3v1h-3zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM2 6h3v1h-3zM7 6h3v1h-3zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h2v1h-2zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM8 9h2v1h-2zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM2 11h8v1h-8z"/><path fill="#F4F6F0" d="M2 1h8v1h-8zM1 2h9v1h-9zM1 3h9v1h-9zM1 4h1v1h-1zM5 4h2v1h-2zM1 5h1v1h-1zM5 5h2v1h-2zM1 6h1v1h-1zM5 6h2v1h-2zM1 7h4v1h-4zM7 7h3v1h-3zM3 8h6v1h-6zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1z"/><path fill="#B9C2C0" d="M10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM2 8h1v1h-1zM9 8h1v1h-1zM8 10h1v1h-1z"/><path fill="#D8443A" d="M3 5h1v1h-1zM8 5h1v1h-1z"/></svg><div><h3>Farm spawners</h3><div class="rich"><p>Buy spawners, stack them and sell the loot straight from their storage.</p></div></div></div></div></div></section>
+<section id="how-to-join" class="block t-join tone-surface" data-anim="blocks"><div class="wrap"><h2>How to join</h2><div class="rich intro"><p>The server is whitelisted while we test it. Only the staff and the testers can join for now.</p></div><div class="join"><div class="address"><span>Server address</span><code>play.babousmp.net</code><button type="button" class="button" data-copy="play.babousmp.net">Copy the address</button><p><span>Version:</span> Java Edition 26.2</p></div><ol class="steps"><li><span>Open Minecraft, then Multiplayer and Add Server.</span></li><li><span>Paste the address and join.</span></li><li><span>Accept the resource pack, it is required to play.</span></li><li><span>Read and accept the rules.</span></li></ol></div></div></section>
+<section id="faq" class="block t-faq" data-anim="blocks"><div class="wrap"><h2>Questions</h2><div class="faq" data-filter><details data-row=""><summary>Can I play now?</summary><div class="rich"><p>Not yet, unless you are a tester. The server is in development and whitelisted.</p></div></details><details data-row=""><summary>Will my test progress be kept?</summary><div class="rich"><p>No. When the tests end, all data is deleted and the world restarts from zero.</p></div></details><details data-row=""><summary>Which version do I need?</summary><div class="rich"><p>Minecraft Java Edition 26.2.</p></div></details><details data-row=""><summary>I was banned. What can I do?</summary><div class="rich"><p>Open a ticket on <a href="https://discord.gg/ypGgfzF6Rx">our Discord</a> with your in-game name and the ban reason.</p></div></details><p class="none" data-none hidden>No result.</p></div></div></section>
+<section id="bxyr6fpl" class="block t-divider"><div class="terrain grass" style="--size:64px;height:64px;background-image:url(&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCAxNiIgd2lkdGg9IjE5MiIgaGVpZ2h0PSI2NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjOTFiMzU0IiBkPSJNMCAyaDF2MWgtMXpNMCAzaDF2MWgtMXpNMCA0aDF2MWgtMXpNMSAzaDF2MWgtMXpNMSA0aDF2MWgtMXpNNCA0aDF2MWgtMXpNNCA1aDF2MWgtMXpNNSA0aDF2MWgtMXpNNiAzaDF2MWgtMXpNNyAzaDF2MWgtMXpNMTAgM2gxdjFoLTF6TTEwIDRoMXYxaC0xek0xMSAzaDF2MWgtMXpNMTEgNGgxdjFoLTF6TTEyIDVoMXYxaC0xek0xMyAyaDF2MWgtMXpNMjAgNGgxdjFoLTF6TTIxIDRoMXYxaC0xek0yMiA1aDF2MWgtMXpNMjQgM2gxdjFoLTF6TTI0IDRoMXYxaC0xek0yNSAzaDF2MWgtMXpNMjUgNGgxdjFoLTF6TTI4IDNoMXYxaC0xek0yOSAzaDF2MWgtMXpNMzIgNGgxdjFoLTF6TTMzIDRoMXYxaC0xek0zNCAyaDF2MWgtMXpNMzQgNGgxdjFoLTF6TTM1IDJoMXYxaC0xek0zNSA0aDF2MWgtMXpNMzYgMWgxdjFoLTF6TTM2IDNoMXYxaC0xek0zNyAxaDF2MWgtMXpNMzcgM2gxdjFoLTF6TTQwIDRoMXYxaC0xek00MSA0aDF2MWgtMXpNNDQgMWgxdjFoLTF6TTQ1IDFoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM1QTM4MUMiIGQ9Ik0wIDVoMXYxaC0xek0wIDEyaDF2MWgtMXpNMCAxM2gxdjFoLTF6TTEgMTJoMXYxaC0xek0xIDEzaDF2MWgtMXpNMiA2aDF2MWgtMXpNMiA3aDF2MWgtMXpNMiA4aDF2MWgtMXpNMiA5aDF2MWgtMXpNMiAxMWgxdjFoLTF6TTIgMTNoMXYxaC0xek0zIDZoMXYxaC0xek0zIDdoMXYxaC0xek0zIDhoMXYxaC0xek0zIDloMXYxaC0xek0zIDExaDF2MWgtMXpNMyAxM2gxdjFoLTF6TTQgN2gxdjFoLTF6TTQgMTBoMXYxaC0xek01IDdoMXYxaC0xek01IDEwaDF2MWgtMXpNNiA2aDF2MWgtMXpNNiA3aDF2MWgtMXpNNiA4aDF2MWgtMXpNNiAxM2gxdjFoLTF6TTcgNmgxdjFoLTF6TTcgN2gxdjFoLTF6TTcgOGgxdjFoLTF6TTcgMTNoMXYxaC0xek04IDVoMXYxaC0xek04IDhoMXYxaC0xek04IDloMXYxaC0xek04IDExaDF2MWgtMXpNOCAxNGgxdjFoLTF6TTkgNWgxdjFoLTF6TTkgOGgxdjFoLTF6TTkgOWgxdjFoLTF6TTkgMTFoMXYxaC0xek05IDE0aDF2MWgtMXpNMTAgOGgxdjFoLTF6TTEwIDEyaDF2MWgtMXpNMTAgMTNoMXYxaC0xek0xMSA4aDF2MWgtMXpNMTEgMTJoMXYxaC0xek0xMSAxM2gxdjFoLTF6TTEyIDZoMXYxaC0xek0xMiAxM2gxdjFoLTF6TTEyIDE1aDF2MWgtMXpNMTMgNmgxdjFoLTF6TTEzIDEzaDF2MWgtMXpNMTMgMTVoMXYxaC0xek0xNCA1aDF2MWgtMXpNMTQgN2gxdjFoLTF6TTE0IDhoMXYxaC0xek0xNCA5aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNSA0aDF2MWgtMXpNMTUgNWgxdjFoLTF6TTE1IDdoMXYxaC0xek0xNSA4aDF2MWgtMXpNMTUgOWgxdjFoLTF6TTE1IDE0aDF2MWgtMXpNMTYgNGgxdjFoLTF6TTE2IDZoMXYxaC0xek0xNiA4aDF2MWgtMXpNMTYgOWgxdjFoLTF6TTE3IDRoMXYxaC0xek0xNyA2aDF2MWgtMXpNMTcgOGgxdjFoLTF6TTE3IDloMXYxaC0xek0xOCA0aDF2MWgtMXpNMTggNWgxdjFoLTF6TTE4IDhoMXYxaC0xek0xOCAxMWgxdjFoLTF6TTE4IDE1aDF2MWgtMXpNMTkgNGgxdjFoLTF6TTE5IDVoMXYxaC0xek0xOSA4aDF2MWgtMXpNMTkgMTFoMXYxaC0xek0xOSAxNWgxdjFoLTF6TTIwIDVoMXYxaC0xek0yMCAxNGgxdjFoLTF6TTIwIDE1aDF2MWgtMXpNMjEgNWgxdjFoLTF6TTIxIDE0aDF2MWgtMXpNMjEgMTVoMXYxaC0xek0yMiA2aDF2MWgtMXpNMjIgMTNoMXYxaC0xek0yMiAxNGgxdjFoLTF6TTIyIDE1aDF2MWgtMXpNMjMgNmgxdjFoLTF6TTIzIDEzaDF2MWgtMXpNMjMgMTRoMXYxaC0xek0yMyAxNWgxdjFoLTF6TTI0IDVoMXYxaC0xek0yNCA2aDF2MWgtMXpNMjQgOGgxdjFoLTF6TTI1IDVoMXYxaC0xek0yNSA2aDF2MWgtMXpNMjUgOGgxdjFoLTF6TTI2IDloMXYxaC0xek0yNiAxMWgxdjFoLTF6TTI2IDE1aDF2MWgtMXpNMjcgOWgxdjFoLTF6TTI3IDExaDF2MWgtMXpNMjcgMTVoMXYxaC0xek0yOCA3aDF2MWgtMXpNMjggMTRoMXYxaC0xek0yOCAxNWgxdjFoLTF6TTI5IDdoMXYxaC0xek0yOSAxNGgxdjFoLTF6TTI5IDE1aDF2MWgtMXpNMzAgMTBoMXYxaC0xek0zMCAxMWgxdjFoLTF6TTMxIDEwaDF2MWgtMXpNMzEgMTFoMXYxaC0xek0zMiA5aDF2MWgtMXpNMzIgMTBoMXYxaC0xek0zMiAxM2gxdjFoLTF6TTMzIDloMXYxaC0xek0zMyAxMGgxdjFoLTF6TTMzIDEzaDF2MWgtMXpNMzQgNWgxdjFoLTF6TTM0IDhoMXYxaC0xek0zNCAxMGgxdjFoLTF6TTM0IDEyaDF2MWgtMXpNMzQgMTNoMXYxaC0xek0zNCAxNWgxdjFoLTF6TTM1IDhoMXYxaC0xek0zNSAxMGgxdjFoLTF6TTM1IDEyaDF2MWgtMXpNMzUgMTNoMXYxaC0xek0zNSAxNWgxdjFoLTF6TTM2IDVoMXYxaC0xek0zNiA2aDF2MWgtMXpNMzYgN2gxdjFoLTF6TTM2IDhoMXYxaC0xek0zNiAxMWgxdjFoLTF6TTM2IDEyaDF2MWgtMXpNMzYgMTNoMXYxaC0xek0zNiAxNGgxdjFoLTF6TTM2IDE1aDF2MWgtMXpNMzcgNWgxdjFoLTF6TTM3IDZoMXYxaC0xek0zNyA3aDF2MWgtMXpNMzcgOGgxdjFoLTF6TTM3IDExaDF2MWgtMXpNMzcgMTJoMXYxaC0xek0zNyAxM2gxdjFoLTF6TTM3IDE0aDF2MWgtMXpNMzcgMTVoMXYxaC0xek0zOCA0aDF2MWgtMXpNMzggNWgxdjFoLTF6TTM4IDloMXYxaC0xek0zOCAxNGgxdjFoLTF6TTM5IDVoMXYxaC0xek0zOSA5aDF2MWgtMXpNMzkgMTRoMXYxaC0xek00MCA1aDF2MWgtMXpNNDAgMTBoMXYxaC0xek00MCAxMmgxdjFoLTF6TTQwIDEzaDF2MWgtMXpNNDEgNWgxdjFoLTF6TTQxIDEwaDF2MWgtMXpNNDEgMTJoMXYxaC0xek00MSAxM2gxdjFoLTF6TTQyIDVoMXYxaC0xek00MiAxMGgxdjFoLTF6TTQyIDExaDF2MWgtMXpNNDIgMTJoMXYxaC0xek00MiAxM2gxdjFoLTF6TTQzIDRoMXYxaC0xek00MyA1aDF2MWgtMXpNNDMgMTBoMXYxaC0xek00MyAxMWgxdjFoLTF6TTQzIDEyaDF2MWgtMXpNNDMgMTNoMXYxaC0xek00NCA2aDF2MWgtMXpNNDQgOGgxdjFoLTF6TTQ0IDEwaDF2MWgtMXpNNDQgMTFoMXYxaC0xek00NSA2aDF2MWgtMXpNNDUgOGgxdjFoLTF6TTQ1IDEwaDF2MWgtMXpNNDUgMTFoMXYxaC0xek00NiA0aDF2MWgtMXpNNDYgOGgxdjFoLTF6TTQ2IDloMXYxaC0xek00NiAxM2gxdjFoLTF6TTQ3IDNoMXYxaC0xek00NyA0aDF2MWgtMXpNNDcgOGgxdjFoLTF6TTQ3IDloMXYxaC0xek00NyAxM2gxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzZCNDQyMyIgZD0iTTAgNmgxdjFoLTF6TTAgN2gxdjFoLTF6TTAgOGgxdjFoLTF6TTAgMTBoMXYxaC0xek0wIDExaDF2MWgtMXpNMCAxNGgxdjFoLTF6TTAgMTVoMXYxaC0xek0xIDZoMXYxaC0xek0xIDdoMXYxaC0xek0xIDhoMXYxaC0xek0xIDEwaDF2MWgtMXpNMSAxMWgxdjFoLTF6TTEgMTRoMXYxaC0xek0xIDE1aDF2MWgtMXpNMiAxMGgxdjFoLTF6TTIgMTJoMXYxaC0xek0yIDE0aDF2MWgtMXpNMiAxNWgxdjFoLTF6TTMgMTBoMXYxaC0xek0zIDEyaDF2MWgtMXpNMyAxNGgxdjFoLTF6TTMgMTVoMXYxaC0xek00IDZoMXYxaC0xek00IDhoMXYxaC0xek00IDloMXYxaC0xek00IDExaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTQgMTVoMXYxaC0xek01IDVoMXYxaC0xek01IDZoMXYxaC0xek01IDhoMXYxaC0xek01IDloMXYxaC0xek01IDExaDF2MWgtMXpNNSAxNGgxdjFoLTF6TTUgMTVoMXYxaC0xek02IDVoMXYxaC0xek02IDloMXYxaC0xek02IDEwaDF2MWgtMXpNNiAxMWgxdjFoLTF6TTYgMTJoMXYxaC0xek03IDVoMXYxaC0xek03IDloMXYxaC0xek03IDEwaDF2MWgtMXpNNyAxMWgxdjFoLTF6TTcgMTJoMXYxaC0xek04IDRoMXYxaC0xek04IDZoMXYxaC0xek04IDdoMXYxaC0xek04IDEwaDF2MWgtMXpNOCAxMmgxdjFoLTF6TTggMTNoMXYxaC0xek04IDE1aDF2MWgtMXpNOSA0aDF2MWgtMXpNOSA2aDF2MWgtMXpNOSA3aDF2MWgtMXpNOSAxMGgxdjFoLTF6TTkgMTJoMXYxaC0xek05IDEzaDF2MWgtMXpNOSAxNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMCA2aDF2MWgtMXpNMTAgN2gxdjFoLTF6TTEwIDloMXYxaC0xek0xMCAxMGgxdjFoLTF6TTEwIDExaDF2MWgtMXpNMTAgMTRoMXYxaC0xek0xMCAxNWgxdjFoLTF6TTExIDVoMXYxaC0xek0xMSA2aDF2MWgtMXpNMTEgN2gxdjFoLTF6TTExIDloMXYxaC0xek0xMSAxMGgxdjFoLTF6TTExIDExaDF2MWgtMXpNMTEgMTRoMXYxaC0xek0xMSAxNWgxdjFoLTF6TTEyIDdoMXYxaC0xek0xMiA4aDF2MWgtMXpNMTIgOWgxdjFoLTF6TTEyIDEwaDF2MWgtMXpNMTIgMTFoMXYxaC0xek0xMiAxMmgxdjFoLTF6TTEyIDE0aDF2MWgtMXpNMTMgNWgxdjFoLTF6TTEzIDdoMXYxaC0xek0xMyA4aDF2MWgtMXpNMTMgOWgxdjFoLTF6TTEzIDEwaDF2MWgtMXpNMTMgMTFoMXYxaC0xek0xMyAxMmgxdjFoLTF6TTEzIDE0aDF2MWgtMXpNMTQgNmgxdjFoLTF6TTE0IDEwaDF2MWgtMXpNMTQgMTFoMXYxaC0xek0xNCAxMmgxdjFoLTF6TTE0IDEzaDF2MWgtMXpNMTQgMTVoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTUgMTBoMXYxaC0xek0xNSAxMWgxdjFoLTF6TTE1IDEyaDF2MWgtMXpNMTUgMTNoMXYxaC0xek0xNSAxNWgxdjFoLTF6TTE2IDNoMXYxaC0xek0xNiA1aDF2MWgtMXpNMTYgN2gxdjFoLTF6TTE2IDEwaDF2MWgtMXpNMTYgMTFoMXYxaC0xek0xNiAxMmgxdjFoLTF6TTE2IDEzaDF2MWgtMXpNMTcgM2gxdjFoLTF6TTE3IDVoMXYxaC0xek0xNyA3aDF2MWgtMXpNMTcgMTBoMXYxaC0xek0xNyAxMWgxdjFoLTF6TTE3IDEyaDF2MWgtMXpNMTcgMTNoMXYxaC0xek0xOCAzaDF2MWgtMXpNMTggNmgxdjFoLTF6TTE4IDdoMXYxaC0xek0xOCA5aDF2MWgtMXpNMTggMTBoMXYxaC0xek0xOCAxMmgxdjFoLTF6TTE4IDEzaDF2MWgtMXpNMTggMTRoMXYxaC0xek0xOSAzaDF2MWgtMXpNMTkgNmgxdjFoLTF6TTE5IDdoMXYxaC0xek0xOSA5aDF2MWgtMXpNMTkgMTBoMXYxaC0xek0xOSAxMmgxdjFoLTF6TTE5IDEzaDF2MWgtMXpNMTkgMTRoMXYxaC0xek0yMCA2aDF2MWgtMXpNMjAgN2gxdjFoLTF6TTIwIDhoMXYxaC0xek0yMCA5aDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMCAxMWgxdjFoLTF6TTIxIDZoMXYxaC0xek0yMSA3aDF2MWgtMXpNMjEgOGgxdjFoLTF6TTIxIDloMXYxaC0xek0yMSAxMGgxdjFoLTF6TTIxIDExaDF2MWgtMXpNMjIgN2gxdjFoLTF6TTIyIDhoMXYxaC0xek0yMiA5aDF2MWgtMXpNMjIgMTBoMXYxaC0xek0yMiAxMWgxdjFoLTF6TTIyIDEyaDF2MWgtMXpNMjMgNWgxdjFoLTF6TTIzIDdoMXYxaC0xek0yMyA4aDF2MWgtMXpNMjMgOWgxdjFoLTF6TTIzIDEwaDF2MWgtMXpNMjMgMTFoMXYxaC0xek0yMyAxMmgxdjFoLTF6TTI0IDdoMXYxaC0xek0yNCA5aDF2MWgtMXpNMjQgMTBoMXYxaC0xek0yNCAxMWgxdjFoLTF6TTI0IDE0aDF2MWgtMXpNMjQgMTVoMXYxaC0xek0yNSA3aDF2MWgtMXpNMjUgOWgxdjFoLTF6TTI1IDEwaDF2MWgtMXpNMjUgMTFoMXYxaC0xek0yNSAxNGgxdjFoLTF6TTI1IDE1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTI2IDZoMXYxaC0xek0yNiA3aDF2MWgtMXpNMjYgOGgxdjFoLTF6TTI2IDEwaDF2MWgtMXpNMjYgMTJoMXYxaC0xek0yNiAxM2gxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjcgNWgxdjFoLTF6TTI3IDZoMXYxaC0xek0yNyA3aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTI3IDEwaDF2MWgtMXpNMjcgMTJoMXYxaC0xek0yNyAxM2gxdjFoLTF6TTI3IDE0aDF2MWgtMXpNMjggNGgxdjFoLTF6TTI4IDVoMXYxaC0xek0yOCA2aDF2MWgtMXpNMjggOGgxdjFoLTF6TTI4IDloMXYxaC0xek0yOCAxMGgxdjFoLTF6TTI4IDExaDF2MWgtMXpNMjkgNWgxdjFoLTF6TTI5IDZoMXYxaC0xek0yOSA4aDF2MWgtMXpNMjkgOWgxdjFoLTF6TTI5IDEwaDF2MWgtMXpNMjkgMTFoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzAgOGgxdjFoLTF6TTMwIDloMXYxaC0xek0zMCAxMmgxdjFoLTF6TTMwIDEzaDF2MWgtMXpNMzAgMTRoMXYxaC0xek0zMCAxNWgxdjFoLTF6TTMxIDdoMXYxaC0xek0zMSA4aDF2MWgtMXpNMzEgOWgxdjFoLTF6TTMxIDEyaDF2MWgtMXpNMzEgMTNoMXYxaC0xek0zMSAxNGgxdjFoLTF6TTMxIDE1aDF2MWgtMXpNMzIgN2gxdjFoLTF6TTMyIDhoMXYxaC0xek0zMiAxMWgxdjFoLTF6TTMyIDEyaDF2MWgtMXpNMzMgNWgxdjFoLTF6TTMzIDZoMXYxaC0xek0zMyA3aDF2MWgtMXpNMzMgOGgxdjFoLTF6TTMzIDExaDF2MWgtMXpNMzMgMTJoMXYxaC0xek0zNCA2aDF2MWgtMXpNMzQgN2gxdjFoLTF6TTM0IDloMXYxaC0xek0zNCAxMWgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNMzUgNmgxdjFoLTF6TTM1IDdoMXYxaC0xek0zNSA5aDF2MWgtMXpNMzUgMTFoMXYxaC0xek0zNSAxNGgxdjFoLTF6TTM2IDRoMXYxaC0xek0zNiA5aDF2MWgtMXpNMzYgMTBoMXYxaC0xek0zNyA0aDF2MWgtMXpNMzcgOWgxdjFoLTF6TTM3IDEwaDF2MWgtMXpNMzggNmgxdjFoLTF6TTM4IDdoMXYxaC0xek0zOCA4aDF2MWgtMXpNMzggMTBoMXYxaC0xek0zOCAxMWgxdjFoLTF6TTM4IDEyaDF2MWgtMXpNMzggMTNoMXYxaC0xek0zOCAxNWgxdjFoLTF6TTM5IDZoMXYxaC0xek0zOSA3aDF2MWgtMXpNMzkgOGgxdjFoLTF6TTM5IDEwaDF2MWgtMXpNMzkgMTFoMXYxaC0xek0zOSAxMmgxdjFoLTF6TTM5IDEzaDF2MWgtMXpNMzkgMTVoMXYxaC0xek00MCA2aDF2MWgtMXpNNDAgN2gxdjFoLTF6TTQwIDhoMXYxaC0xek00MCA5aDF2MWgtMXpNNDAgMTFoMXYxaC0xek00MCAxNGgxdjFoLTF6TTQwIDE1aDF2MWgtMXpNNDEgNmgxdjFoLTF6TTQxIDdoMXYxaC0xek00MSA4aDF2MWgtMXpNNDEgOWgxdjFoLTF6TTQxIDExaDF2MWgtMXpNNDEgMTRoMXYxaC0xek00MSAxNWgxdjFoLTF6TTQyIDZoMXYxaC0xek00MiA3aDF2MWgtMXpNNDIgOGgxdjFoLTF6TTQyIDloMXYxaC0xek00MiAxNGgxdjFoLTF6TTQyIDE1aDF2MWgtMXpNNDMgNmgxdjFoLTF6TTQzIDdoMXYxaC0xek00MyA4aDF2MWgtMXpNNDMgOWgxdjFoLTF6TTQzIDE0aDF2MWgtMXpNNDMgMTVoMXYxaC0xek00NCA0aDF2MWgtMXpNNDQgNWgxdjFoLTF6TTQ0IDdoMXYxaC0xek00NCA5aDF2MWgtMXpNNDQgMTJoMXYxaC0xek00NCAxM2gxdjFoLTF6TTQ0IDE0aDF2MWgtMXpNNDQgMTVoMXYxaC0xek00NSAzaDF2MWgtMXpNNDUgNGgxdjFoLTF6TTQ1IDVoMXYxaC0xek00NSA3aDF2MWgtMXpNNDUgOWgxdjFoLTF6TTQ1IDEyaDF2MWgtMXpNNDUgMTNoMXYxaC0xek00NSAxNGgxdjFoLTF6TTQ1IDE1aDF2MWgtMXpNNDYgNWgxdjFoLTF6TTQ2IDZoMXYxaC0xek00NiA3aDF2MWgtMXpNNDYgMTJoMXYxaC0xek00NyA1aDF2MWgtMXpNNDcgNmgxdjFoLTF6TTQ3IDdoMXYxaC0xek00NyAxMmgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzg3OEM4OCIgZD0iTTAgOWgxdjFoLTF6TTEgOWgxdjFoLTF6TTQgMTJoMXYxaC0xek00IDEzaDF2MWgtMXpNNSAxMmgxdjFoLTF6TTUgMTNoMXYxaC0xek02IDE0aDF2MWgtMXpNNiAxNWgxdjFoLTF6TTcgMTRoMXYxaC0xek03IDE1aDF2MWgtMXpNMTYgMTRoMXYxaC0xek0xNiAxNWgxdjFoLTF6TTE3IDE0aDF2MWgtMXpNMTcgMTVoMXYxaC0xek0yMCAxMmgxdjFoLTF6TTIwIDEzaDF2MWgtMXpNMjEgMTJoMXYxaC0xek0yMSAxM2gxdjFoLTF6TTI0IDEyaDF2MWgtMXpNMjQgMTNoMXYxaC0xek0yNSAxMmgxdjFoLTF6TTI1IDEzaDF2MWgtMXpNMjggMTJoMXYxaC0xek0yOCAxM2gxdjFoLTF6TTI5IDEyaDF2MWgtMXpNMjkgMTNoMXYxaC0xek0zMiAxNGgxdjFoLTF6TTMyIDE1aDF2MWgtMXpNMzMgMTRoMXYxaC0xek0zMyAxNWgxdjFoLTF6TTQ2IDEwaDF2MWgtMXpNNDYgMTFoMXYxaC0xek00NiAxNGgxdjFoLTF6TTQ2IDE1aDF2MWgtMXpNNDcgMTBoMXYxaC0xek00NyAxMWgxdjFoLTF6TTQ3IDE0aDF2MWgtMXpNNDcgMTVoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiM3Q0E1MzQiIGQ9Ik0xIDVoMXYxaC0xek0yIDNoMXYxaC0xek0yIDRoMXYxaC0xek0yIDVoMXYxaC0xek0zIDNoMXYxaC0xek0zIDRoMXYxaC0xek0zIDVoMXYxaC0xek00IDNoMXYxaC0xek01IDNoMXYxaC0xek02IDJoMXYxaC0xek02IDRoMXYxaC0xek03IDJoMXYxaC0xek03IDRoMXYxaC0xek04IDJoMXYxaC0xek04IDNoMXYxaC0xek05IDJoMXYxaC0xek05IDNoMXYxaC0xek0xMiAzaDF2MWgtMXpNMTIgNGgxdjFoLTF6TTEzIDNoMXYxaC0xek0xMyA0aDF2MWgtMXpNMTQgMmgxdjFoLTF6TTE0IDNoMXYxaC0xek0xNCA0aDF2MWgtMXpNMTUgMWgxdjFoLTF6TTE1IDJoMXYxaC0xek0xNSAzaDF2MWgtMXpNMTYgMGgxdjFoLTF6TTE2IDFoMXYxaC0xek0xNiAyaDF2MWgtMXpNMTcgMGgxdjFoLTF6TTE3IDFoMXYxaC0xek0xNyAyaDF2MWgtMXpNMTggMGgxdjFoLTF6TTE4IDFoMXYxaC0xek0xOCAyaDF2MWgtMXpNMTkgMWgxdjFoLTF6TTE5IDJoMXYxaC0xek0yMCAyaDF2MWgtMXpNMjAgM2gxdjFoLTF6TTIxIDJoMXYxaC0xek0yMSAzaDF2MWgtMXpNMjIgMmgxdjFoLTF6TTIyIDNoMXYxaC0xek0yMiA0aDF2MWgtMXpNMjMgMmgxdjFoLTF6TTIzIDNoMXYxaC0xek0yMyA0aDF2MWgtMXpNMjQgMmgxdjFoLTF6TTI1IDJoMXYxaC0xek0yNiAyaDF2MWgtMXpNMjYgM2gxdjFoLTF6TTI2IDRoMXYxaC0xek0yNyAyaDF2MWgtMXpNMjcgM2gxdjFoLTF6TTI3IDRoMXYxaC0xek0yOCAyaDF2MWgtMXpNMjkgNGgxdjFoLTF6TTMwIDRoMXYxaC0xek0zMCA1aDF2MWgtMXpNMzAgNmgxdjFoLTF6TTMxIDRoMXYxaC0xek0zMSA1aDF2MWgtMXpNMzEgNmgxdjFoLTF6TTMyIDVoMXYxaC0xek0zMiA2aDF2MWgtMXpNMzMgM2gxdjFoLTF6TTM0IDNoMXYxaC0xek0zNSAzaDF2MWgtMXpNMzUgNWgxdjFoLTF6TTM2IDJoMXYxaC0xek0zNyAyaDF2MWgtMXpNMzggMWgxdjFoLTF6TTM4IDJoMXYxaC0xek0zOCAzaDF2MWgtMXpNMzkgMmgxdjFoLTF6TTM5IDNoMXYxaC0xek0zOSA0aDF2MWgtMXpNNDAgMmgxdjFoLTF6TTQwIDNoMXYxaC0xek00MSAyaDF2MWgtMXpNNDEgM2gxdjFoLTF6TTQyIDJoMXYxaC0xek00MiAzaDF2MWgtMXpNNDIgNGgxdjFoLTF6TTQzIDFoMXYxaC0xek00MyAyaDF2MWgtMXpNNDMgM2gxdjFoLTF6TTQ0IDJoMXYxaC0xek00NCAzaDF2MWgtMXpNNDUgMmgxdjFoLTF6TTQ2IDFoMXYxaC0xek00NiAyaDF2MWgtMXpNNDYgM2gxdjFoLTF6TTQ3IDFoMXYxaC0xek00NyAyaDF2MWgtMXoiLz48L3N2Zz4=&quot;)" data-mob="sheep pig cow chicken" aria-hidden="true"></div></section>
+<section id="b8jp62xf" class="block t-cta tone-accent" data-anim="blocks"><div class="wrap"><div><h2>Get a ping when we open</h2><div class="rich"><p>Join our Discord and pick Announcements in the welcome questions.</p></div></div><div class="actions"><a class="button" href="https://discord.gg/ypGgfzF6Rx">Join the Discord</a></div></div></section>
 </main>
-<footer>The Minecraft server is still in development and whitelisted. <a href="https://docs.google.com/forms/d/e/1FAIpQLSc33uYL-NZxuyN5_iZAKao5ZbsmVF_I9EDA-cwiCQKcdb3Olw/viewform">Apply to be a tester</a>
-  <p>Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</p>
-  <nav aria-label="Legal pages"><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="legal.html">Legal notice</a></nav>
-</footer>
-<script>
-(() => {
-  const HALF = 12, SLOPE = 6, SIDE = 13, WIDTH = 216, HEIGHT = 240, ORIGIN_X = 108, ORIGIN_Y = 104;
-  const canvas = document.querySelector("canvas");
-  const scene = document.getElementById("scene");
-  const paint = canvas.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const noise = (a, b, c) => {
-    const n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
-    return n - Math.floor(n);
-  };
-  const pick = (list, value) => list[Math.min(list.length - 1, Math.floor(value * list.length))];
-  const GRASS_TOP = ["#6E962D", "#7CA534", "#88B23C", "#749D30"];
-  const DIRT = [["#6B4423", "#7A4F2A", "#633D1E", "#855A33"], ["#4D2F16", "#583719", "#452912", "#5F3D1F"]];
-  const GRASS_SIDE = [["#4B8223", "#558E28", "#437620"], ["#37641A", "#3E6E1D", "#305816"]];
-  const PLANK = [["#A07B45", "#AB854D", "#97723F"], ["#7C5E33", "#856638", "#73562E"]];
-  const LOG = [["#5B4426", "#4C381E", "#66502F"], ["#433219", "#382913", "#4D3A20"]];
-  const LEAF = [["#4E7F2A", "#5B9031", "#42701F"], ["#3B6420", "#335819", "#447126"]];
-  const STONE = [["#7E837E", "#8B908B", "#737873"], ["#5C605C", "#656A65", "#535753"]];
-  const ROOF = [["#8FA827", "#9AB42D", "#849B22"], ["#667A18", "#6F851C", "#5D7015"]];
-  const TEXTURE = {
-    grass: (f, u, v, n) => f === 2 ? pick(GRASS_TOP, n) : v < 3 + noise(u, f, 9) * 3 ? pick(GRASS_SIDE[f], n) : pick(DIRT[f], n),
-    dirt: (f, u, v, n) => pick(DIRT[f === 2 ? 0 : f], n),
-    stone: (f, u, v, n) => f === 2 ? pick(["#989D98", "#A4A9A4", "#8E938E"], n) : pick(STONE[f], n),
-    log: (f, u, v, n) => f === 2 ? pick(["#A98A55", "#B69660", "#9C7E4B"], n) : pick(LOG[f], noise(u, f, 3)),
-    plank: (f, u, v, n) => f === 2 ? pick(["#B9935A", "#C49D62"], n) : v % 4 === 3 ? (f ? "#604623" : "#80612F") : pick(PLANK[f], n),
-    glass: (f, u, v, n) => f === 2 ? "#B9935A" : u < 2 || u > 9 || v < 2 || v > 10 ? pick(PLANK[f], n) : (u + v) % 9 < 2 ? "#F6E7A6" : (f ? "#D8B95A" : "#EBCB69"),
-    door: (f, u, v, n) => f === 2 ? "#B9935A" : u < 2 || u > 9 ? pick(PLANK[f], n) : (f ? "#33230F" : "#432F17"),
-    leaf: (f, u, v, n) => f === 2 ? pick(["#6AA338", "#5F9632", "#76B041"], n) : pick(LEAF[f], n),
-    roof: (f, u, v, n) => f === 2 ? pick(["#A9C43A", "#B3CE44", "#9FBA33"], n) : v % 4 === 3 ? (f ? "#4F600F" : "#728619") : pick(ROOF[f], n)
-  };
-  const face = (px, py) => {
-    const edge = SLOPE - Math.abs(px + .5 - HALF) / 2;
-    if (Math.abs(py + .5 - SLOPE) <= edge) return 2;
-    const under = py - Math.round(SLOPE + edge - .5);
-    return py > SLOPE && under >= 0 && under < SIDE ? (px < HALF ? 0 : 1) : -1;
-  };
-  const sprites = {};
-  for (const [name, color] of Object.entries(TEXTURE)) {
-    const sprite = sprites[name] = document.createElement("canvas");
-    sprite.width = HALF * 2;
-    sprite.height = SLOPE * 2 + SIDE;
-    const pen = sprite.getContext("2d");
-    for (let py = 0; py < sprite.height; py++) for (let px = 0; px < sprite.width; px++) {
-      const f = face(px, py);
-      if (f < 0) continue;
-      const edge = SLOPE - Math.abs(px + .5 - HALF) / 2;
-      const v = f === 2 ? py : py - Math.round(SLOPE + edge - .5);
-      const u = f === 1 ? px - HALF : px;
-      const n = noise(f === 2 ? px >> 1 : u >> 1, f === 2 ? py : v >> 1, f + name.length);
-      pen.fillStyle = color(f, u, v, n);
-      pen.fillRect(px, py, 1, 1);
-    }
-  }
-
-  const blocks = [];
-  const add = (type, x, y, z, ghost) => blocks.push({ type, x, y, z, ghost: !!ghost });
-  for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) {
-    const corner = Math.min(x, 8 - x) + Math.min(y, 8 - y);
-    if (corner > 1 && noise(x, y, 5) > .25 || corner > 3) add("dirt", x, y, -1);
-    if (corner > 0) add(x === 3 && y > 6 ? "stone" : "grass", x, y, 0);
-  }
-  for (let z = 1; z < 4; z++) for (let x = 1; x < 6; x++) for (let y = 2; y < 7; y++) {
-    if (x > 1 && x < 5 && y > 2 && y < 6) continue;
-    const corner = (x === 1 || x === 5) && (y === 2 || y === 6);
-    const door = x === 3 && y === 6 && z < 3;
-    const glass = z === 2 && (y === 6 && (x === 2 || x === 4) || x === 5 && y === 4);
-    add(corner ? "log" : door ? "door" : glass ? "glass" : "plank", x, y, z);
-  }
-  for (let x = 0; x < 7; x++) {
-    add("roof", x, 2, 4);
-    add("roof", x, 6, 4);
-    add("roof", x, 3, 5);
-    add("roof", x, 5, 5, x > 3);
-    add("roof", x, 4, 6, x > 1);
-  }
-  for (const x of [1, 5]) for (const y of [3, 4, 5]) add("plank", x, y, 4);
-  add("plank", 1, 4, 5);
-  add("plank", 5, 4, 5);
-  for (let z = 1; z < 4; z++) add("log", 7, 1, z);
-  for (let x = 6; x < 9; x++) for (let y = 0; y < 3; y++) {
-    add("leaf", x, y, 4);
-    if ((x === 7 || y === 1) && noise(x, y, 2) > .1) add("leaf", x, y, 5);
-  }
-  add("leaf", 7, 1, 6);
-
-  let clock = 250;
-  [...blocks].sort((a, b) => a.z - b.z || a.x + a.y - b.x - b.y || a.x - b.x).forEach(block => {
-    block.start = clock;
-    if (!block.ghost) clock += block.z < 1 ? 9 : 38;
-  });
-  const finished = clock + 420;
-  blocks.sort((a, b) => a.x + a.y + a.z - b.x - b.y - b.z || a.z - b.z);
-  const next = blocks.find(block => block.ghost && block.y === 5 && block.x === 4);
-  const place = block => [ORIGIN_X + (block.x - block.y) * HALF - HALF, ORIGIN_Y + (block.x + block.y) * SLOPE - block.z * SIDE];
-
-  const outline = block => {
-    const [x, y] = place(block);
-    paint.strokeStyle = "rgba(190, 216, 84, .9)";
-    paint.lineWidth = 1;
-    paint.setLineDash([2, 2]);
-    paint.beginPath();
-    paint.moveTo(x + HALF, y + .5);
-    paint.lineTo(x + HALF * 2 - .5, y + SLOPE);
-    paint.lineTo(x + HALF * 2 - .5, y + SLOPE + SIDE);
-    paint.lineTo(x + HALF, y + SLOPE * 2 + SIDE);
-    paint.lineTo(x + .5, y + SLOPE + SIDE);
-    paint.lineTo(x + .5, y + SLOPE);
-    paint.closePath();
-    paint.moveTo(x, y + SLOPE);
-    paint.lineTo(x + HALF, y + SLOPE * 2);
-    paint.lineTo(x + HALF * 2, y + SLOPE);
-    paint.moveTo(x + HALF, y + SLOPE * 2);
-    paint.lineTo(x + HALF, y + SLOPE * 2 + SIDE);
-    paint.stroke();
-    paint.setLineDash([]);
-  };
-
-  const draw = time => {
-    paint.clearRect(0, 0, WIDTH, HEIGHT);
-    for (const block of blocks) {
-      if (block.ghost) {
-        if (time > block.start) outline(block);
-        continue;
-      }
-      const t = Math.min(1, Math.max(0, (time - block.start) / 420));
-      if (!t) continue;
-      const [x, y] = place(block);
-      paint.globalAlpha = Math.min(1, t * 3);
-      paint.drawImage(sprites[block.type], x, Math.round(y - 70 * (1 - t) ** 3));
-      paint.globalAlpha = 1;
-    }
-    if (time > finished) {
-      const [x, y] = place(next);
-      const t = Math.min(1, (time - finished) / 700);
-      paint.globalAlpha = t;
-      paint.drawImage(sprites.roof, x, Math.round(y - 40 - 24 * (1 - t) ** 3 + Math.sin((time - finished) / 900) * 4));
-      paint.globalAlpha = 1;
-    }
-  };
-
-  const fit = () => {
-    const ratio = window.devicePixelRatio || 1;
-    const scale = Math.max(1, Math.floor(Math.min(scene.clientWidth / WIDTH, scene.clientHeight / HEIGHT) * ratio * 2) / 2) / ratio;
-    canvas.style.width = WIDTH * scale + "px";
-    canvas.style.height = HEIGHT * scale + "px";
-  };
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
-  fit();
-  addEventListener("resize", fit);
-  if (still) {
-    draw(finished + 700);
-    return;
-  }
-  let first;
-  const frame = now => {
-    first ??= now;
-    draw(now - first);
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-})();
-</script>
+<footer class="end"><div class="wrap"><nav aria-label="Footer"><a href="#features">Features</a><a href="#how-to-join">How to join</a><a href="#faq">FAQ</a><a href="rules.html">Rules</a><a href="prices.html">Prices</a><a href="events.html">Events</a><a href="wiki.html">Wiki</a><a href="team.html">Team</a><a href="https://discord.gg/ypGgfzF6Rx">Discord</a></nav><nav class="legal" aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><a href="mailto:contact@babousmp.net">contact@babousmp.net</a></nav><div class="rich"><p>Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</p></div><button type="button" class="calm" data-calm>Turn the animations off</button></div></footer>
+<a class="tool up" href="#" data-up hidden aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></a>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

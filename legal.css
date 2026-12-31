@@ -1,10 +1,10 @@
 :root {
   --ink: #0E1014;
   --white: #F0F3EC;
-  --grey: #A3AB9F;
-  --line: #2A2F2B;
+  --grey: #b1b3b0;
+  --line: #323437;
   --lime: #8FA827;
-  --lime-light: #A9C43A;
+  --lime-light: #a2b74e;
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; }
