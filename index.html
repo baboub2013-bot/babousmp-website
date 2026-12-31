@@ -56,11 +56,13 @@ h1 { font: 900 clamp(2.25rem, 4.4vw, 3.75rem)/1.06 "Arial Black", "Segoe UI Blac
 a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
 .how { margin-top: 1.25rem; max-width: 44ch; color: var(--grey); }
 .how b { color: var(--white); font-weight: 600; }
-#scene { display: grid; place-items: center; min-height: 20rem; height: min(calc(100vh - 14.5rem), 45rem); }
+#scene { display: grid; place-items: center; min-height: 20rem; height: min(calc(100vh - 18rem), 45rem); }
 canvas { image-rendering: pixelated; }
 footer { padding-block: 1.25rem; color: var(--grey); font-size: 1rem; }
 footer a { color: var(--white); text-underline-offset: .2em; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
 footer a:hover { color: var(--lime-light); }
+footer p { margin-top: .25rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .5rem; }
 @media (max-width: 52rem) {
   main { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 0 2rem; }
   #scene { order: -1; min-height: 0; height: 18rem; }
@@ -83,7 +85,10 @@ footer a:hover { color: var(--lime-light); }
   </div>
   <div id="scene"><canvas role="img" aria-label="Grass, wood and leaf blocks dropping into place to build a small house. The roof is not finished."></canvas></div>
 </main>
-<footer>The Minecraft server is still in development and whitelisted. <a href="https://docs.google.com/forms/d/e/1FAIpQLSc33uYL-NZxuyN5_iZAKao5ZbsmVF_I9EDA-cwiCQKcdb3Olw/viewform">Apply to be a tester</a></footer>
+<footer>The Minecraft server is still in development and whitelisted. <a href="https://docs.google.com/forms/d/e/1FAIpQLSc33uYL-NZxuyN5_iZAKao5ZbsmVF_I9EDA-cwiCQKcdb3Olw/viewform">Apply to be a tester</a>
+  <p>Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</p>
+  <nav aria-label="Legal pages"><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="legal.html">Legal notice</a></nav>
+</footer>
 <script>
 (() => {
   const HALF = 12, SLOPE = 6, SIDE = 13, WIDTH = 216, HEIGHT = 240, ORIGIN_X = 108, ORIGIN_Y = 104;
